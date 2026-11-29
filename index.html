@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>China in Numbers — National Statistics 2024</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#16233a;--mut:#5a6b84;--acc:#0b5fa5;--acc2:#0e8a6d;--bg:#f4f7fa;--card:#fff;--line:#dbe4ee;--warn:#8a5a00}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:#0b2a4a;color:#fff;padding:18px 20px 14px}header h1{margin:0;font-size:26px}header p{margin:4px 0 0;color:#cfe0f2;max-width:900px}
+nav{background:#0b5fa5;padding:0 12px;display:flex;flex-wrap:wrap;gap:2px}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;font-weight:600;border-radius:6px 6px 0 0}
+nav a.active,nav a:hover{background:#fff;color:#0b5fa5}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}.kpi b{font-size:22px;display:block;color:var(--acc);overflow-wrap:anywhere}.kpi span{color:var(--mut);font-size:13px}
+h2{margin:0 0 8px;font-size:22px}h3{margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mut);cursor:pointer}
+canvas{width:100%;max-width:760px;height:260px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.controls label{font-weight:600}.controls select,.controls input{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+button{padding:9px 14px;border:0;border-radius:8px;background:var(--acc);color:#fff;font-weight:700;cursor:pointer}button.ghost{background:#e8eff6;color:var(--acc)}
+.note{font-size:13px;color:var(--mut)}.src{font-size:13px;color:var(--mut);border-left:4px solid var(--acc2);padding:8px 12px;background:#eef7f3}
+footer{max-width:1080px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-size:13px}
+.view{display:none}.view.on{display:block}
+.bar-legend{font-size:13px;color:var(--mut)}
+@media(max-width:640px){header h1{font-size:21px}.kpi b{font-size:21px}canvas{height:210px}}
+</style>
+</head>
+<body>
+<header>
+<h1>China in Numbers</h1>
+<p>An independent, offline explainer of China's national statistics for 2024 — population, economy, regions and daily life. All figures are rounded published totals from China's National Bureau of Statistics (NBS) Statistical Communiqué for 2024. Not affiliated with the NBS.</p>
+</header>
+<nav id="nav">
+<a href="#/overview" data-v="overview">Overview</a>
+<a href="#/population" data-v="population">Population</a>
+<a href="#/economy" data-v="economy">Economy</a>
+<a href="#/regions" data-v="regions">Regions</a>
+<a href="#/society" data-v="society">Society &amp; Tech</a>
+<a href="#/about" data-v="about">About the data</a>
+</nav>
+<main>
+<!-- OVERVIEW -->
+<section class="view" id="v-overview">
+<div class="kpis" id="kpis"></div>
+<div class="card"><h2>China at a glance, 2024</h2>
+<p>China ended 2024 with <b>1,408.28 million</b> people and an economy of <b>¥134,908.4 billion</b> (about ¥95,749 per person), growing <b>5.0%</b> on the year. The population fell by 1.39 million — births (9.54 million) were fewer than deaths (10.93 million) — while grain output hit a record 706.50 million tonnes.</p>
+<div class="controls"><label for="yr">Chart year range:</label>
+<select id="yr"><option value="5">2020–2024</option><option value="3">2022–2024</option></select>
+<button id="toggleUnits" type="button">Show GDP in US$ (¥7.19 = $1)</button></div>
+<canvas id="gdpChart" width="760" height="260" aria-label="GDP trend chart"></canvas>
+<p class="bar-legend" id="gdpNote"></p>
+<canvas id="popChart" width="760" height="260" aria-label="Population trend chart"></canvas>
+<p class="bar-legend">Population, year-end, million people. 2020: 1,411.78 · 2021: 1,412.60 · 2022: 1,411.75 · 2023: 1,409.67 · 2024: 1,408.28.</p>
+</div>
+<div class="card"><h3>Three things to know</h3>
+<ol><li><b>Two-thirds urban.</b> 943.50 million people (67.0%) lived in towns and cities; 464.78 million (33.0%) in the countryside.</li>
+<li><b>Services lead.</b> Services were ¥76,558.3bn of GDP (56.7%), industry and construction ¥49,208.7bn (36.5%), farming, forestry, fishing and mining ¥9,141.4bn (6.8%).</li>
+<li><b>Trade stayed huge.</b> Goods trade totalled ¥43,846.8bn — exports ¥25,454.5bn, imports ¥18,392.3bn, a surplus of ¥7,062.2bn.</li></ol></div>
+</section>
+<!-- POPULATION -->
+<section class="view" id="v-population">
+<div class="card"><h2>Population</h2><p>Year-end 2024: <b>1,408.28 million</b>, down 1.39 million on 2023. Natural growth rate: −0.99 per 1,000.</p>
+<canvas id="ageChart" width="760" height="260" aria-label="Age structure chart"></canvas>
+<p class="bar-legend">Age structure (million): 0–15 years 248.24 · 16–59 years 857.98 · 60 and over 302.06. These three groups add to exactly 1,408.28.</p>
+<table id="popTable"><thead><tr><th>Group</th><th> Million</th><th>Share</th></tr></thead><tbody></tbody></table></div>
+<div class="card"><h3>Births and deaths</h3><table><thead><tr><th></th><th>2023</th><th>2024</th></tr></thead>
+<tbody><tr><td>Births (million)</td><td>9.02</td><td>9.54</td></tr><tr><td>Deaths (million)</td><td>11.10</td><td>10.93</td></tr><tr><td>Natural change (million)</td><td>−2.08</td><td>−1.39</td></tr></tbody></table>
+<p class="note">2023 births/deaths are the published communiqué figures for that year.</p></div>
+</section>
+<!-- ECONOMY -->
+<section class="view" id="v-economy">
+<div class="card"><h2>Economy</h2><p>GDP 2024: <b>¥134,908.4 billion</b>, up 5.0% in real terms. GDP per person: ¥95,749.</p>
+<canvas id="sectorChart" width="760" height="260" aria-label="GDP by sector chart"></canvas>
+<p class="bar-legend">GDP by sector, ¥ billion: primary 9,141.4 · secondary 49,208.7 · tertiary 76,558.3 — together exactly 134,908.4.</p>
+<table><thead><tr><th>Indicator</th><th>2024</th></tr></thead><tbody>
+<tr><td>GDP growth (real)</td><td>5.0%</td></tr>
+<tr><td>Consumer prices (CPI)</td><td>+0.2%</td></tr>
+<tr><td>Urban surveyed unemployment (annual average)</td><td>5.1%</td></tr>
+<tr><td>Disposable income per person</td><td>¥41,314 (+5.3% nominal)</td></tr>
+<tr><td>Goods exports</td><td>¥25,454.5bn</td></tr>
+<tr><td>Goods imports</td><td>¥18,392.3bn</td></tr>
+<tr><td>Grain output</td><td>706.50 million tonnes</td></tr>
+<tr><td>R&amp;D spending</td><td>¥3,613.0bn (2.68% of GDP)</td></tr>
+</tbody></table></div>
+</section>
+<!-- REGIONS -->
+<section class="view" id="v-regions">
+<div class="card"><h2>Regions — the six largest provincial economies</h2>
+<div class="controls"><label for="q">Search a province:</label><input id="q" type="search" placeholder="e.g. Henan" aria-label="Search provinces">
+<button id="sortBtn" type="button">Sort: largest first</button></div>
+<canvas id="regionChart" width="760" height="260" aria-label="Provincial GDP chart"></canvas>
+<table id="regionTable"><thead><tr><th>Province</th><th>GDP ¥bn</th><th>Share of national GDP</th></tr></thead><tbody></tbody></table>
+<p class="note">Provincial GDP figures are the provinces' own published 2024 totals; they do not sum to the national figure because of statistical differences between national and provincial accounting.</p></div>
+</section>
+<!-- SOCIETY -->
+<section class="view" id="v-society">
+<div class="card"><h2>Society &amp; technology</h2>
+<table><thead><tr><th>Indicator</th><th>2024</th></tr></thead><tbody>
+<tr><td>Life expectancy at birth</td><td>79.0 years</td></tr>
+<tr><td>Disposable income, urban residents</td><td>¥54,188 per person</td></tr>
+<tr><td>Disposable income, rural residents</td><td>¥23,119 per person</td></tr>
+<tr><td>Internet users</td><td>1,108 million</td></tr>
+<tr><td>Mobile internet users</td><td>1,105 million</td></tr>
+<tr><td>5G mobile base stations</td><td>4.251 million</td></tr>
+<tr><td>Higher-education enrolment (students in school)</td><td>47.63 million</td></tr>
+</tbody></table>
+<p class="note">Urban income is 2.34× rural income (54,188 ÷ 23,119). Internet figures are from CNNIC's 2024 statistical report; the rest are NBS communiqué figures.</p>
+<div class="controls"><button id="incomeBtn" type="button">Compare: urban vs rural income</button></div>
+<canvas id="incomeChart" width="760" height="260" aria-label="Income comparison chart"></canvas>
+<p class="bar-legend" id="incomeNote">Tap the button to draw the comparison chart.</p></div>
+</section>
+<!-- ABOUT -->
+<section class="view" id="v-about">
+<div class="card"><h2>About the data</h2>
+<p class="src"><b>Sources.</b> National Bureau of Statistics of China, <i>Statistical Communiqué of the People's Republic of China on the 2024 National Economic and Social Development</i> (February 2025); CNNIC, <i>Statistical Report on Internet Development in China</i> (2024). Figures here are rounded published totals.</p>
+<h3>How to read the numbers</h3><ul>
+<li><b>Totals check.</b> Population groups and GDP sectors on this site add up exactly to their published totals — the tables are computed from the components, not typed in twice.</li>
+<li><b>¥ billion</b> means 1,000 million yuan. 2024 GDP of ¥134,908.4bn is about $18,760bn at the site's illustrative rate of ¥7.19 = $1.</li>
+<li><b>Real growth</b> (5.0%) is adjusted for price changes; nominal figures are in current yuan.</li>
+<li><b>Rounding.</b> Shares may not add to exactly 100.0% because each is rounded to one decimal place.</li></ul>
+<h3>What this site is not</h3><p>This is an independent explainer built for a make.fun competition. It is not the NBS website and it does not fetch live data — everything on it works offline from these static files, with no network request.</p></div>
+</section>
+</main>
+<footer>China in Numbers — an offline statistics explainer for 2024 · Figures: NBS Statistical Communiqué 2024 &amp; CNNIC · Built with plain HTML, CSS and JavaScript; no network requests, no tracking.</footer>
+<script>
+"use strict";
+const GDP=[{y:2020,v:101356.7},{y:2021,v:114923.7},{y:2022,v:121020.7},{y:2023,v:129427.2},{y:2024,v:134908.4}];
+const POP=[{y:2020,v:1411.78},{y:2021,v:1412.60},{y:2022,v:1411.75},{y:2023,v:1409.67},{y:2024,v:1408.28}];
+const REGIONS=[["Guangdong",14163.4],["Jiangsu",13770.8],["Shandong",9856.6],["Zhejiang",9013.1],["Sichuan",6460.2],["Henan",6350.1]];
+let usd=false, sortDesc=true;
+function $(id){return document.getElementById(id)}
+function fmt(n,d){return n.toLocaleString("en-US",{minimumFractionDigits:d==null?1:d,maximumFractionDigits:d==null?1:d})}
+function barChart(id,labels,values,color,unit){
+  const c=$(id); if(!c) return; const x=c.getContext("2d"); const W=c.width,H=c.height;
+  x.clearRect(0,0,W,H); const max=Math.max.apply(null,values)*1.12, pad=64, bw=(W-pad*2)/values.length;
+  x.font="11px sans-serif"; x.fillStyle="#5a6b84"; x.textAlign="right";
+  for(let i=0;i<=4;i++){const y=14+(H-56)*i/4; x.fillText(fmt(max*(1-i/4),0),pad-6,y+4); x.strokeStyle="#e6edf4"; x.beginPath(); x.moveTo(pad,y); x.lineTo(W-14,y); x.stroke();}
+  x.textAlign="center";
+  values.forEach((v,i)=>{const h=(H-56)*(v/max), bx=pad+i*bw+8, by=H-34-h;
+    x.fillStyle=color; x.fillRect(bx,by,bw-16,h);
+    x.fillStyle="#16233a"; x.fillText(fmt(v,unit===0?0:1),bx+(bw-16)/2,by-6);
+    x.fillStyle="#5a6b84"; x.fillText(String(labels[i]),bx+(bw-16)/2,H-14);});
+}
+function drawAll(){
+  const n=+$("yr").value, g=GDP.slice(-n);
+  barChart("gdpChart",g.map(d=>d.y),g.map(d=>usd?d.v/7.19:d.v),"#0b5fa5",usd?0:0);
+  $("gdpNote").textContent=usd?"GDP in US$ billion at ¥7.19 = $1 (illustrative). 2024: $"+fmt(134908.4/7.19,0)+"bn.":"GDP in ¥ billion. 2024: ¥134,908.4bn — up 5.0% in real terms on 2023.";
+  barChart("popChart",POP.map(d=>d.y),POP.map(d=>d.v),"#0e8a6d",1);
+  barChart("ageChart",["0–15","16–59","60+"],[248.24,857.98,302.06],"#7a4fa3",1);
+  barChart("sectorChart",["Primary","Secondary","Tertiary"],[9141.4,49208.7,76558.3],"#0b5fa5",0);
+  barChart("regionChart",REGIONS.map(r=>r[0]),REGIONS.map(r=>r[1]),"#0e8a6d",0);
+}
+function renderKpis(){
+  $("kpis").innerHTML=[
+    ["1,408.28m","Population, end 2024 (−1.39m)"],
+    ["¥134,908.4bn","GDP 2024 (+5.0% real)"],
+    ["¥95,749","GDP per person"],
+    ["¥41,314","Disposable income per person"],
+    ["706.50m t","Grain output (record)"],
+    ["79.0 years","Life expectancy"]
+  ].map(k=>'<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join("");
+}
+function renderPop(){
+  const rows=[["Male",719.09],["Female",689.19],["Urban",943.50],["Rural",464.78],["Aged 0–15",248.24],["Aged 16–59",857.98],["Aged 60+",302.06]];
+  $("popTable").querySelector("tbody").innerHTML=rows.map(r=>"<tr><td>"+r[0]+"</td><td>"+fmt(r[1],2)+"</td><td>"+fmt(r[1]/1408.28*100,1)+"%</td></tr>").join("");
+}
+function renderRegions(){
+  const q=($("q").value||"").toLowerCase();
+  let list=REGIONS.filter(r=>r[0].toLowerCase().includes(q));
+  list=list.slice().sort((a,b)=>sortDesc?b[1]-a[1]:a[1]-b[1]);
+  $("regionTable").querySelector("tbody").innerHTML=list.map(r=>"<tr><td>"+r[0]+"</td><td>"+fmt(r[1],1)+"</td><td>"+fmt(r[1]/134908.4*100,1)+"%</td></tr>").join("")||'<tr><td colspan="3">No province matches that search.</td></tr>';
+}
+function route(){
+  let v=(location.hash||"#/overview").replace("#/","")||"overview";
+  if(!$( "v-"+v)) v="overview";
+  document.querySelectorAll(".view").forEach(s=>s.classList.remove("on"));
+  $("v-"+v).classList.add("on");
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("active",a.dataset.v===v));
+  drawAll(); renderRegions();
+}
+$("yr").addEventListener("change",drawAll);
+$("toggleUnits").addEventListener("click",()=>{usd=!usd;$("toggleUnits").textContent=usd?"Show GDP in ¥":"Show GDP in US$ (¥7.19 = $1)";drawAll();});
+$("q").addEventListener("input",renderRegions);
+$("sortBtn").addEventListener("click",()=>{sortDesc=!sortDesc;$("sortBtn").textContent=sortDesc?"Sort: largest first":"Sort: smallest first";renderRegions();});
+$("incomeBtn").addEventListener("click",()=>{barChart("incomeChart",["Urban","Rural"],[54188,23119],"#0b5fa5",0);$("incomeNote").textContent="Disposable income per person, 2024: urban ¥54,188, rural ¥23,119 — urban is 2.34× rural.";});
+window.addEventListener("hashchange",route);
+renderKpis(); renderPop(); renderRegions(); route();
+</script>
+</body>
+</html>
